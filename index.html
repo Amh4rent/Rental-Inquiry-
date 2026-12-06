@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AMH Rental Inquiry - Find your next move-in ready rental home. Pet-friendly homes with outdoor space.">
+  <title>AMH Rental Inquiry | Your Trusted Partner in Rental Homes</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo-link">
+        <img src="logo.png" alt="AMH - Your Trusted Partner in Rental Homes" class="logo-img">
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-content">
+        <h1>Welcome to Amh Rental Inquiry Page</h1>
+        <p class="lead">
+          Whether it’s newly constructed or well-maintained, we offer homes that are move-in ready, 
+          pet-friendly, and equipped with outdoor space and ample room for your lifestyle. 
+          AMH Communities and AMH Premier Communities offer even more luxuries, such as premium 
+          finishes and resort-style amenities.
+        </p>
+        <p class="cta-text">
+          Just click on the Find my next home button below.
+        </p>
+        <a href="form.html" class="btn btn-primary">Find my next home</a>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="container">
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🏠</div>
+            <h3>Move-In Ready</h3>
+            <p>Newly constructed or well-maintained homes ready for you to settle in.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🐾</div>
+            <h3>Pet-Friendly</h3>
+            <p>Bring your furry friends — many of our homes welcome pets.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🌳</div>
+            <h3>Outdoor Space</h3>
+            <p>Yards and outdoor areas so you have room for your lifestyle.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">✨</div>
+            <h3>Premium Options</h3>
+            <p>AMH Communities &amp; Premier Communities with luxury finishes and amenities.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <img src="logo-white.png" alt="AMH" class="footer-logo">
+      <p>Your Trusted Partner in Rental Homes</p>
+      <p class="copyright">&copy; <span id="year"></span> AMH. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
