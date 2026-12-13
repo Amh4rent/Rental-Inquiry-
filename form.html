@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AMH Rental Inquiry Form - Tell us about your next rental home preferences.">
+  <title>Find Your Next Home | AMH Rental Inquiry</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo-link">
+        <img src="logo.png" alt="AMH - Your Trusted Partner in Rental Homes" class="logo-img">
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="form-section">
+      <div class="container">
+        <div class="form-card">
+          <h1>Find My Next Home</h1>
+          <p class="form-intro">Tell us a little about yourself and where you’d like to live. An AMH agent will follow up shortly.</p>
+          
+          <!--
+            ============================================
+            HOW TO ACTIVATE THE FORM (takes 1 minute)
+            ============================================
+            1. Go to https://web3forms.com
+            2. Enter this email: officedeskonline615@gmail.com
+            3. Click "Create Access Key"
+            4. Copy the Access Key they give you
+            5. Paste it below in the value="" of the access_key input
+            6. Re-upload this form.html file to GitHub
+            ============================================
+          -->
+          <form action="https://api.web3forms.com/submit" method="POST" class="inquiry-form" id="rental-form">
+            
+            <!-- PASTE YOUR ACCESS KEY HERE (from web3forms.com) -->
+            <input type="hidden" name="access_key" value="ef75ad1f-9186-409e-82bf-0e72c4e108c6">
+            
+            <!-- Optional settings -->
+            <input type="hidden" name="subject" value="New AMH Rental Inquiry">
+            <input type="hidden" name="from_name" value="AMH Rental Website">
+            <input type="hidden" name="redirect" value="thank-you.html">
+            
+            <!-- Honeypot (spam protection) -->
+            <input type="checkbox" name="botcheck" style="display:none">
+
+            <div class="form-group">
+              <label for="fullName">Full Name <span class="required">*</span></label>
+              <input type="text" id="fullName" name="Full Name" required placeholder="John Doe" autocomplete="name">
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone <span class="required">*</span></label>
+              <input type="tel" id="phone" name="Phone" required placeholder="(555) 123-4567" autocomplete="tel">
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email <span class="required">*</span></label>
+              <input type="email" id="email" name="Email" required placeholder="you@example.com" autocomplete="email">
+            </div>
+
+            <div class="form-group">
+              <label for="budget">Monthly Budget <span class="required">*</span></label>
+              <input type="text" id="budget" name="Budget" required placeholder="e.g. $1,800 – $2,200">
+            </div>
+
+            <fieldset class="zip-fieldset">
+              <legend>Preferred Zip Codes <span class="hint">(up to 3)</span></legend>
+              
+              <div class="form-group">
+                <label for="zip1">Zip Code 1 <span class="required">*</span></label>
+                <input type="text" id="zip1" name="Zip Code 1" required placeholder="e.g. 30301" pattern="[0-9]{5}" maxlength="5" inputmode="numeric">
+              </div>
+
+              <div class="form-group">
+                <label for="zip2">Zip Code 2 <span class="optional">(optional)</span></label>
+                <input type="text" id="zip2" name="Zip Code 2" placeholder="e.g. 30305" pattern="[0-9]{5}" maxlength="5" inputmode="numeric">
+              </div>
+
+              <div class="form-group">
+                <label for="zip3">Zip Code 3 <span class="optional">(optional)</span></label>
+                <input type="text" id="zip3" name="Zip Code 3" placeholder="e.g. 30309" pattern="[0-9]{5}" maxlength="5" inputmode="numeric">
+              </div>
+            </fieldset>
+
+            <div class="form-group">
+              <label for="comment">Comment</label>
+              <textarea id="comment" name="Comment" rows="5" placeholder="Share more about yourself, your preferred move-in timeline, or anything else that will help us find the right home for you..."></textarea>
+            </div>
+
+            <div class="form-actions">
+              <a href="index.html" class="btn btn-secondary">Back</a>
+              <button type="submit" class="btn btn-primary">Submit Inquiry</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <img src="logo-white.png" alt="AMH" class="footer-logo">
+      <p>Your Trusted Partner in Rental Homes</p>
+      <p class="copyright">&copy; <span id="year"></span> AMH. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

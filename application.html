@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AMH Online Rental Application Form - Apply for a rental home securely online.">
+  <title>Rental Application | AMH</title>
+  
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .app-section {
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .app-section:last-of-type {
+      border-bottom: none;
+    }
+    .app-section h2 {
+      font-size: 1.15rem;
+      color: var(--blue);
+      margin-bottom: 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--red);
+      display: inline-block;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    @media (min-width: 600px) {
+      .form-row.cols-2 { grid-template-columns: 1fr 1fr; }
+      .form-row.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+    }
+    .form-card {
+      max-width: 720px;
+    }
+    .note {
+      font-size: 0.9rem;
+      color: var(--gray-500);
+      margin-bottom: 1.25rem;
+    }
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: 0.5rem;
+    }
+    .checkbox-group label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-weight: 400;
+      cursor: pointer;
+    }
+    .checkbox-group input[type="checkbox"],
+    .checkbox-group input[type="radio"] {
+      margin-top: 0.2rem;
+      accent-color: var(--blue);
+    }
+    textarea {
+      min-height: 90px;
+    }
+    .sub-label {
+      font-size: 0.85rem;
+      color: var(--gray-500);
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo-link">
+        <img src="logo.png" alt="AMH - Your Trusted Partner in Rental Homes" class="logo-img">
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="form-section">
+      <div class="container">
+        <div class="form-card">
+          <h1>Rental Application Form</h1>
+          <p class="form-intro">Private and confidential. Please complete all applicable sections. Do not fill any information you do not have.</p>
+
+          <form action="https://api.web3forms.com/submit" method="POST" class="inquiry-form" id="application-form">
+            
+            <!-- Web3Forms Config - same key as inquiry form -->
+            <input type="hidden" name="access_key" value="ef75ad1f-9186-409e-82bf-0e72c4e108c6">
+            <input type="hidden" name="subject" value="New AMH Rental Application">
+            <input type="hidden" name="from_name" value="AMH Rental Application">
+            <input type="hidden" name="redirect" value="thank-you.html">
+            <input type="checkbox" name="botcheck" style="display:none">
+
+            <!-- PROPERTY ADDRESS (required by user) -->
+            <div class="app-section">
+              <h2>Property You Are Applying For</h2>
+              <p class="note">Please enter the full address of the home you wish to rent so we can match your application correctly.</p>
+              <div class="form-group">
+                <label for="propertyAddress">Property Address <span class="required">*</span></label>
+                <input type="text" id="propertyAddress" name="Property Address" required placeholder="e.g. 123 Main Street, City, State ZIP">
+              </div>
+            </div>
+
+            <!-- PERSONAL INFORMATION -->
+            <div class="app-section">
+              <h2>Personal Information</h2>
+              <div class="form-row cols-3">
+                <div class="form-group">
+                  <label for="firstName">First Name <span class="required">*</span></label>
+                  <input type="text" id="firstName" name="First Name" required>
+                </div>
+                <div class="form-group">
+                  <label for="otherName">Other Name</label>
+                  <input type="text" id="otherName" name="Other Name">
+                </div>
+                <div class="form-group">
+                  <label for="lastName">Last Name <span class="required">*</span></label>
+                  <input type="text" id="lastName" name="Last Name" required>
+                </div>
+              </div>
+              <div class="form-row cols-3">
+                <div class="form-group">
+                  <label for="birthDate">Birth Date <span class="required">*</span></label>
+                  <input type="date" id="birthDate" name="Birth Date" required>
+                </div>
+                <div class="form-group">
+                  <label for="homePhone">Home Phone</label>
+                  <input type="tel" id="homePhone" name="Home Phone">
+                </div>
+                <div class="form-group">
+                  <label for="cellPhone">Cell Phone <span class="required">*</span></label>
+                  <input type="tel" id="cellPhone" name="Cell Phone" required>
+                </div>
+              </div>
+            </div>
+
+            <!-- OTHER OCCUPANTS -->
+            <div class="app-section">
+              <h2>All Other Proposed Occupants</h2>
+              <p class="note">List everyone else who will live in the home.</p>
+              
+              <div class="sub-label">Occupant 1</div>
+              <div class="form-row cols-3">
+                <div class="form-group">
+                  <label>Full Name</label>
+                  <input type="text" name="Occupant 1 Name">
+                </div>
+                <div class="form-group">
+                  <label>Birth Date</label>
+                  <input type="date" name="Occupant 1 Birth Date">
+                </div>
+                <div class="form-group">
+                  <label>Relationship to Applicant</label>
+                  <input type="text" name="Occupant 1 Relationship" placeholder="e.g. Spouse, Child">
+                </div>
+              </div>
+
+              <div class="sub-label">Occupant 2</div>
+              <div class="form-row cols-3">
+                <div class="form-group">
+                  <label>Full Name</label>
+                  <input type="text" name="Occupant 2 Name">
+                </div>
+                <div class="form-group">
+                  <label>Birth Date</label>
+                  <input type="date" name="Occupant 2 Birth Date">
+                </div>
+                <div class="form-group">
+                  <label>Relationship to Applicant</label>
+                  <input type="text" name="Occupant 2 Relationship">
+                </div>
+              </div>
+
+              <div class="sub-label">Occupant 3</div>
+              <div class="form-row cols-3">
+                <div class="form-group">
+                  <label>Full Name</label>
+                  <input type="text" name="Occupant 3 Name">
+                </div>
+                <div class="form-group">
+                  <label>Birth Date</label>
+                  <input type="date" name="Occupant 3 Birth Date">
+                </div>
+                <div class="form-group">
+                  <label>Relationship to Applicant</label>
+                  <input type="text" name="Occupant 3 Relationship">
+                </div>
+              </div>
+            </div>
+
+            <!-- RESIDENCE HISTORY -->
+            <div class="app-section">
+              <h2>Rental / Residence History</h2>
+              
+              <div class="sub-label">Current Residence</div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Street Address</label>
+                  <input type="text" name="Current Street Address">
+                </div>
+              </div>
+              <div class="form-row cols-3">
+                <div class="form-group">
+                  <label>City</label>
+                  <input type="text" name="Current City">
+                </div>
+                <div class="form-group">
+                  <label>State &amp; Zip</label>
+                  <input type="text" name="Current State & Zip">
+                </div>
+                <div class="form-group">
+                  <label>Last Rent Amount Paid</label>
+                  <input type="text" name="Current Last Rent Amount">
+                </div>
+              </div>
+              <div class="form-row cols-2">
+                <div class="form-group">
+                  <label>Owner/Manager &amp; Phone</label>
+                  <input type="text" name="Current Owner/Manager and Phone">
+                </div>
+                <div class="form-group">
+                  <label>Reason for Leaving</label>
+                  <input type="text" name="Current Reason for Leaving">
+                </div>
+              </div>
+
+              <div class="sub-label" style="margin-top:1.25rem;">Previous Residence</div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Street Address</label>
+                  <input type="text" name="Previous Street Address">
+                </div>
+              </div>
+              <div class="form-row cols-3">
+                <div class="form-group">
+                  <label>City</label>
+                  <input type="text" name="Previous City">
+                </div>
+                <div class="form-group">
+                  <label>State &amp; Zip</label>
+                  <input type="text" name="Previous State & Zip">
+                </div>
+                <div class="form-group">
+                  <label>Last Rent Amount Paid</label>
+                  <input type="text" name="Previous Last Rent Amount">
+                </div>
+              </div>
+              <div class="form-row cols-2">
+                <div class="form-group">
+                  <label>Owner/Manager &amp; Phone</label>
+                  <input type="text" name="Previous Owner/Manager and Phone">
+                </div>
+                <div class="form-group">
+                  <label>Reason for Leaving</label>
+                  <input type="text" name="Previous Reason for Leaving">
+                </div>
+              </div>
+
+              <div class="sub-label" style="margin-top:1.25rem;">Prior Residence</div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Street Address</label>
+                  <input type="text" name="Prior Street Address">
+                </div>
+              </div>
+              <div class="form-row cols-3">
+                <div class="form-group">
+                  <label>City</label>
+                  <input type="text" name="Prior City">
+                </div>
+                <div class="form-group">
+                  <label>State &amp; Zip</label>
+                  <input type="text" name="Prior State & Zip">
+                </div>
+                <div class="form-group">
+                  <label>Last Rent Amount Paid</label>
+                  <input type="text" name="Prior Last Rent Amount">
+                </div>
+              </div>
+              <div class="form-row cols-2">
+                <div class="form-group">
+                  <label>Owner/Manager &amp; Phone</label>
+                  <input type="text" name="Prior Owner/Manager and Phone">
+                </div>
+                <div class="form-group">
+                  <label>Reason for Leaving</label>
+                  <input type="text" name="Prior Reason for Leaving">
+                </div>
+              </div>
+            </div>
+
+            <!-- EMPLOYMENT HISTORY -->
+            <div class="app-section">
+              <h2>Employment History</h2>
+              <p class="note">Applicable to employed applicants only.</p>
+              
+              <div class="sub-label">Current Employment</div>
+              <div class="form-row cols-2">
+                <div class="form-group">
+                  <label>Employed By</label>
+                  <input type="text" name="Current Employed By">
+                </div>
+                <div class="form-group">
+                  <label>Occupation</label>
+                  <input type="text" name="Current Occupation">
+                </div>
+              </div>
+              <div class="form-row cols-2">
+                <div class="form-group">
+                  <label>Address</label>
+                  <input type="text" name="Current Employer Address">
+                </div>
+                <div class="form-group">
+                  <label>Employer's Phone</label>
+                  <input type="tel" name="Current Employer Phone">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Monthly Gross Pay</label>
+                <input type="text" name="Current Monthly Gross Pay">
+              </div>
+
+              <div class="sub-label" style="margin-top:1.25rem;">Previous Employment</div>
+              <div class="form-row cols-2">
+                <div class="form-group">
+                  <label>Employed By</label>
+                  <input type="text" name="Previous Employed By">
+                </div>
+                <div class="form-group">
+                  <label>Occupation</label>
+                  <input type="text" name="Previous Occupation">
+                </div>
+              </div>
+              <div class="form-row cols-2">
+                <div class="form-group">
+                  <label>Address</label>
+                  <input type="text" name="Previous Employer Address">
+                </div>
+                <div class="form-group">
+                  <label>Employer's Phone</label>
+                  <input type="tel" name="Previous Employer Phone">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Monthly Gross Pay</label>
+                <input type="text" name="Previous Monthly Gross Pay">
+              </div>
+            </div>
+
+            <!-- CREDIT CHECK -->
+            <div class="app-section">
+              <h2>Credit Check</h2>
+              <div class="form-row cols-2">
+                <div class="form-group">
+                  <label for="ssn">SSN</label>
+                  <input type="text" id="ssn" name="SSN" placeholder="XXX-XX-XXXX">
+                </div>
+                <div class="form-group">
+                  <label for="creditScore">Credit Score</label>
+                  <input type="text" id="creditScore" name="Credit Score" placeholder="If known">
+                </div>
+              </div>
+            </div>
+
+            <!-- VEHICLES -->
+            <div class="app-section">
+              <h2>Vehicles</h2>
+              <p class="note">Include vehicles belonging to other proposed occupants as well.</p>
+              
+              <div class="sub-label">Vehicle 1</div>
+              <div class="form-row cols-3">
+                <div class="form-group">
+                  <label>Make</label>
+                  <input type="text" name="Vehicle 1 Make">
+                </div>
+                <div class="form-group">
+                  <label>Model</label>
+                  <input type="text" name="Vehicle 1 Model">
+                </div>
+                <div class="form-group">
+                  <label>Color</label>
+                  <input type="text" name="Vehicle 1 Color">
+                </div>
+              </div>
+              <div class="form-row cols-2">
+                <div class="form-group">
+                  <label>Year</label>
+                  <input type="text" name="Vehicle 1 Year">
+                </div>
+                <div class="form-group">
+                  <label>License Plate</label>
+                  <input type="text" name="Vehicle 1 License Plate">
+                </div>
+              </div>
+
+              <div class="sub-label" style="margin-top:1rem;">Vehicle 2</div>
+              <div class="form-row cols-3">
+                <div class="form-group">
+                  <label>Make</label>
+                  <input type="text" name="Vehicle 2 Make">
+                </div>
+                <div class="form-group">
+                  <label>Model</label>
+                  <input type="text" name="Vehicle 2 Model">
+                </div>
+                <div class="form-group">
+                  <label>Color</label>
+                  <input type="text" name="Vehicle 2 Color">
+                </div>
+              </div>
+              <div class="form-row cols-2">
+                <div class="form-group">
+                  <label>Year</label>
+                  <input type="text" name="Vehicle 2 Year">
+                </div>
+                <div class="form-group">
+                  <label>License Plate</label>
+                  <input type="text" name="Vehicle 2 License Plate">
+                </div>
+              </div>
+            </div>
+
+            <!-- REFERENCES & EMERGENCY CONTACTS -->
+            <div class="app-section">
+              <h2>References &amp; Emergency Contacts</h2>
+              
+              <div class="sub-label">Next of Kin</div>
+              <div class="form-row cols-2">
+                <div class="form-group">
+                  <label>Name</label>
+                  <input type="text" name="Next of Kin Name">
+                </div>
+                <div class="form-group">
+                  <label>Phone Number</label>
+                  <input type="tel" name="Next of Kin Phone">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Street Address</label>
+                  <input type="text" name="Next of Kin Street Address">
+                </div>
+              </div>
+              <div class="form-row cols-2">
+                <div class="form-group">
+                  <label>City</label>
+                  <input type="text" name="Next of Kin City">
+                </div>
+                <div class="form-group">
+                  <label>State &amp; Zip</label>
+                  <input type="text" name="Next of Kin State & Zip">
+                </div>
+              </div>
+
+              <div class="sub-label" style="margin-top:1.25rem;">Nearest Relative Living Elsewhere</div>
+              <div class="form-row cols-2">
+                <div class="form-group">
+                  <label>Name</label>
+                  <input type="text" name="Nearest Relative Name">
+                </div>
+                <div class="form-group">
+                  <label>Phone Number</label>
+                  <input type="tel" name="Nearest Relative Phone">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Street Address</label>
+                  <input type="text" name="Nearest Relative Street Address">
+                </div>
+              </div>
+              <div class="form-row cols-2">
+                <div class="form-group">
+                  <label>City</label>
+                  <input type="text" name="Nearest Relative City">
+                </div>
+                <div class="form-group">
+                  <label>State &amp; Zip</label>
+                  <input type="text" name="Nearest Relative State & Zip">
+                </div>
+              </div>
+            </div>
+
+            <!-- GENERAL INFORMATION -->
+            <div class="app-section">
+              <h2>General Information</h2>
+              
+              <div class="form-group">
+                <label>Do any of the people who would be living in the house smoke?</label>
+                <div class="checkbox-group">
+                  <label><input type="radio" name="Any Smokers" value="Yes"> Yes</label>
+                  <label><input type="radio" name="Any Smokers" value="No"> No</label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>How long do you think you would be renting this place for?</label>
+                <input type="text" name="Expected Rental Duration" placeholder="e.g. 12 months, 2 years">
+              </div>
+
+              <div class="form-group">
+                <label>Have you ever been served a late rent notice?</label>
+                <div class="checkbox-group">
+                  <label><input type="radio" name="Late Rent Notice" value="Yes"> Yes</label>
+                  <label><input type="radio" name="Late Rent Notice" value="No"> No</label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Have you ever filed for bankruptcy? If so, when?</label>
+                <input type="text" name="Bankruptcy" placeholder="No / Yes - Year">
+              </div>
+
+              <div class="form-group">
+                <label>When is your earliest possible move-in date?</label>
+                <input type="date" name="Earliest Move-in Date">
+              </div>
+
+              <div class="form-group">
+                <label>Are you signing a year lease or month-to-month?</label>
+                <div class="checkbox-group">
+                  <label><input type="radio" name="Lease Type" value="Year Lease"> Year Lease</label>
+                  <label><input type="radio" name="Lease Type" value="Month-to-Month"> Month-to-Month</label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Have you ever been served an eviction notice? If so, when?</label>
+                <input type="text" name="Eviction Notice" placeholder="No / Yes - details">
+              </div>
+
+              <div class="form-group">
+                <label>How many pets do you have? (Include type)</label>
+                <input type="text" name="Pets" placeholder="e.g. 1 dog - Labrador, or None">
+              </div>
+
+              <div class="form-group">
+                <label>Have you had any recurring problems with your current resident or landlord? If yes, please explain:</label>
+                <textarea name="Recurring Problems" rows="3"></textarea>
+              </div>
+
+              <div class="form-group">
+                <label>Why are you moving from your current address?</label>
+                <textarea name="Why Moving" rows="3"></textarea>
+              </div>
+
+              <div class="form-group">
+                <label>How many months’ rent are you willing to pay upon moving into the house?</label>
+                <input type="text" name="Months Rent Willing to Pay" placeholder="Note: Upfront payments can help with quicker approval">
+              </div>
+
+              <div class="form-group">
+                <label>We may run a credit check and a criminal background check. Is there anything negative we will find that you want to comment on?</label>
+                <textarea name="Negative Comments" rows="3"></textarea>
+              </div>
+
+              <div class="form-group">
+                <label>Are you paying the rent by yourself? (If NO, specify who is paying)</label>
+                <input type="text" name="Who Pays Rent" placeholder="Yes / No - details">
+              </div>
+
+              <div class="form-group">
+                <label>Do you know anybody else looking for a house/apartment? (Optional referral)</label>
+                <div class="form-row cols-2">
+                  <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" name="Referral Name">
+                  </div>
+                  <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" name="Referral Phone">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- AGREEMENT -->
+            <div class="app-section">
+              <h2>Agreement &amp; Authorization</h2>
+              <p class="note" style="line-height:1.5;">
+                I believe that the statements I have made are true and correct. I hereby authorize a credit and/or criminal check to be made, verification of information I provided and communication with any and all names listed on this application. I understand that any discrepancy or lack of information may result in the rejection of this application. I understand that this is an application for a house and does not constitute a rental or lease agreement in whole or part.
+              </p>
+              <div class="form-group">
+                <label style="display:flex; align-items:flex-start; gap:0.6rem; font-weight:500;">
+                  <input type="checkbox" name="Agreement Accepted" value="Yes" required style="margin-top:0.25rem; accent-color:var(--blue);">
+                  <span>I agree to the above statement and authorize the checks described. <span class="required">*</span></span>
+                </label>
+              </div>
+              <div class="form-row cols-2">
+                <div class="form-group">
+                  <label for="signature">Type Full Name as Signature <span class="required">*</span></label>
+                  <input type="text" id="signature" name="Signature" required placeholder="Your full legal name">
+                </div>
+                <div class="form-group">
+                  <label for="signDate">Date <span class="required">*</span></label>
+                  <input type="date" id="signDate" name="Signature Date" required>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <a href="index.html" class="btn btn-secondary">Back to Home</a>
+              <button type="submit" class="btn btn-primary">Submit Application</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <img src="logo-white.png" alt="AMH" class="footer-logo">
+      <p>Your Trusted Partner in Rental Homes</p>
+      <p class="copyright">&copy; <span id="year"></span> AMH. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // Prefill today's date for signature
+    document.getElementById('signDate').valueAsDate = new Date();
+  </script>
+</body>
+</html>
